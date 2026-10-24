@@ -18,10 +18,7 @@
 	
 	<script src="script_palabras_rae.js"></script>
 	
-	<!--<script src="script_palabras_rae.js"></script> -->
-	
-	<!--<script src="script_con_palabras_rae_02.js"></script> -->
-	
+		
 	<style>
 	
 		.elemento_boton {
@@ -282,9 +279,7 @@
 			</div>			
 			
 		</div>	
-		
-		
-		
+					
 	</main>
 		
 	
@@ -297,7 +292,7 @@
 			document.getElementById("div_lista_palabras_sugeridas").innerHTML = "No hay palabras sugeridas";			
 		}
 		
-		
+				
         document.getElementById('formulario_palabra_rae').addEventListener('submit', function(event) {
             event.preventDefault(); // Evita el envío del formulario por defecto
 
@@ -309,7 +304,10 @@
 			
 			let divRespuesta = document.getElementById("div_respuesta");
 			
-            fetch("https://rae-api.com/api/words/" + palabra_rae, {
+			const apiKeyRaeApi = "rae_live_52ad5f7d4f1c8df845f170e1832bbf3fa42259059f2d1fff9a7b11700d155c40"; 
+			
+			
+            fetch("https://rae-api.com/api/words/" + palabra_rae + "?api_key=" + apiKeyRaeApi, {
                 method: 'GET'
             })
             .then(response => response.json())
