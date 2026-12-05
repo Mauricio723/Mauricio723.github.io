@@ -52,6 +52,26 @@
 		}
 
 		
+		/* Sección para dialog de ampliar imagen */
+		
+		.dialog_prueba {
+			width: 100vw;       
+			height: 100vh;      
+			max-width: 100vw;   
+			max-height: 100vh;  
+			margin: 0;          
+			border: none;       
+			padding: 0;       		
+			background-color: rgba(40, 40, 40, 0.7);
+		}
+
+	.div_dialog_01 {
+		background-color: rgb(210, 210, 210);		
+		width: max-content;		
+		max-width: 100%;		
+		margin: auto;
+	}
+	
 	</style>
 
 	
@@ -133,7 +153,12 @@
 							+ "<h5 class='text-center mx-1 my-1'>" + pintura.titulo_img + "</h5>" 
 							+ "<div class='mx-1 my-1'><img src='" + pintura.url_imagen + "' class='img-fluid'></div>" 
 							+ "<p>Año: " + pintura.year_end + "</p>"
-							+ "<p class='mx-2 my-2'>Autor: " + pintura.nombre_pintor + "</p></div></div>";								
+							+ "<p class='mx-2 my-2'>Autor: " + pintura.nombre_pintor + "</p>"
+							+  "<div class='mx-1 my-1 d-grid d-md-flex justify-content-md-end'>" 
+							+ "<button class='btn btn-outline-secondary btn-sm' onclick='ampliarImagen(\"" 
+							+ pintura.url_imagen + "\", \"" + pintura.titulo_img + "\")'>" 
+							+ "ampliar</button></div>" 
+							+ "</div></div>";								
 						
 					});
 																													
@@ -152,6 +177,41 @@
 			}							
 				
 		}						
+		
+		
+		function ampliarImagen(url_imagen, nombre_pintura) {
+		
+			let dialogImagen = document.getElementById("dialog_imagen");
+			
+			let botonCerrarDialog = document.getElementById("boton_cerrar_dialog");
+			
+			let botonCerrarConX = document.getElementById("boton_cerrar_con_x");
+			
+			dialogImagen.showModal();
+			
+			botonCerrarDialog.addEventListener("click", function () {
+				dialogImagen.close();
+			});
+		
+			botonCerrarConX.addEventListener("click", function() {
+				dialogImagen.close();
+			});
+			
+						
+			window.addEventListener('click', function(event) {
+				if (event.target == dialogImagen) {
+					dialogImagen.close();
+				}
+			});
+					
+			
+			let divPinturaSeleccionada = document.getElementById("div_pintura_seleccionada");
+			
+			divPinturaSeleccionada.innerHTML = "<div><h4 class='text-center'>" + nombre_pintura + "</h4></div><div><img src='" 
+				+ url_imagen + "' class='img-fluid'></div>";
+						    
+			
+		}
 		
 		window.addEventListener("load", obtenerPintores, false);
 		
@@ -279,6 +339,32 @@
 		</div>	
 		
 	</main>
+	
+	<div>	
+		
+		<dialog id="dialog_imagen" class="dialog_prueba">
+  			
+			<div class="div_dialog_01">
+			
+				<div class="mx-1 my-1 px-1 py-1">
+				
+					<div class="mx-1 my-1 d-grid d-md-flex justify-content-md-end">
+						<button id="boton_cerrar_con_x" class="btn btn-outline-secondary btn-sm">X</button>
+					</div>
+						
+					<div id="div_pintura_seleccionada"></div>
+		
+					<div class="mx-1 my-1 d-grid d-md-flex justify-content-md-end">
+						<button id="boton_cerrar_dialog" class="btn btn-outline-secondary btn-sm">cerrar</button>     
+					</div>
+      
+				</div>
+			</div>
+	
+		</dialog>
+	
+	</div>
+	
 	<footer class="bg_lightslategrey text_lightyellow">
 
 		<div class="mx-1 my-1 px-1 py-1">
