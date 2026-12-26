@@ -4,12 +4,37 @@ function agregarLetra(letraSeleccionada) {
 	document.getElementById("input_palabra_rae").value += letraSeleccionada;	
 	mostrarPalabrasSugeridas();	
 }
+	
+function eliminarUltimaLetra() {
+	let inputPalabraRae = document.getElementById("input_palabra_rae");
+	
+	if (inputPalabraRae.value !== "") {
+		inputPalabraRae.value = inputPalabraRae.value.slice(0, -1);
 		
+		mostrarPalabrasSugeridas();
+		
+	} else {
+		alert("El input esta vacío");
+	}
+	//document.getElementById("input_palabra_rae").value = document.getElementById("input_palabra_rae").value.slice(0, -1);
+	
+	
+}
+
+function habilitarBotonesPalabraRae() {
+	document.getElementById("boton_formulario_01").disabled = false;
+	document.getElementById("boton_retroceso").disabled = false;
+	document.getElementById("boton_borrar").disabled = false;
+	document.getElementById("boton_buscar").disabled = false;
+	}
+		
+/*	
 function eliminarUltimaLetra() {
 	document.getElementById("input_palabra_rae").value = document.getElementById("input_palabra_rae").value.slice(0, -1);
 	
 	mostrarPalabrasSugeridas();
 }
+*/
 		
 
 function obtenerValorInputIndiceLetra() {
@@ -28,9 +53,11 @@ function establecerValorInputIndicePalabra(nuevo_valor_input) {
 	document.getElementById("input_indice_palabra").value = nuevo_valor_input;
 }
 
+/*
 function sugerir_palabra() {
 	console.log("sugiriendo palabra");
 }
+*/
 
 function mostrarPalabrasSugeridas() {
 	
@@ -68,7 +95,6 @@ function mostrarPalabrasSugeridas() {
 }
 
 
-
 function agregarLetraInputLetras(nueva_letra) {
 	document.getElementById("input_letras_iniciales").value += nueva_letra;
 }
@@ -84,7 +110,10 @@ function obtenerValorInputLetras() {
 
 function mostrarListaPalabras(lista_palabras) {
 	
-	let divPalabrasSugeridas = document.getElementById("div_lista_palabras_sugeridas");
+	let displayRae01 = document.getElementById("display_rae_01");
+	
+	//let divPalabrasSugeridas = document.getElementById("div_lista_palabras_sugeridas");
+	
 	let stringPalabras = ""; 
 					
 	lista_palabras.forEach((palabra, indice) => {
@@ -98,7 +127,9 @@ function mostrarListaPalabras(lista_palabras) {
 					
 	});	
 	
-	divPalabrasSugeridas.innerHTML = stringPalabras;
+	displayRae01.innerHTML = stringPalabras;
+	
+	habilitarBotonesPalabraRae();
 	
 }
 

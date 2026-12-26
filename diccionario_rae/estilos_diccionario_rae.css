@@ -1,5 +1,4 @@
 
-
 .div_item_respuesta {
 	margin: 5px; 
 	padding: 5px;
@@ -13,3 +12,46 @@
 .li_main {
 	margin-top: 10px;
 }
+
+
+#boton_retroceso:disabled, #boton_borrar:disabled, #boton_buscar:disabled, #boton_formulario_01:disabled {
+	background-color: gray;	
+}
+
+@media (min-width: 500px) {
+	.div_main {
+		background-color: magenta;
+	}
+	.div_diccionario {
+		width: 100%;
+	}		
+}
+
+@media(min-width: 700px) {
+	.div_main {
+		background-color: beige;
+	}
+	.div_diccionario {
+		width: 80%;
+	}
+}
+@media(min-width: 900px) {
+	.div_main {
+		background-color: yellow;
+	}
+	.div_diccionario {
+		width: 70%;
+		margin: 10px auto;
+	}
+}
+@media(min-width: 1100px) {
+	.div_main {
+		background-color: cyan;
+		
+	}
+	.div_diccionario {
+		width: 50%;
+		margin: 10px auto;
+	}
+}
+
